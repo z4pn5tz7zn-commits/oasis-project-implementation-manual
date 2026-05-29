@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>精酿酒吧开业执行手册 · 河源源城</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1a18;
+  --paper: #f5f0e8;
+  --paper2: #ede8dc;
+  --gold: #b8860b;
+  --gold-light: #e8c84a;
+  --green: #2d5a27;
+  --green-light: #4a8a42;
+  --green-pale: #eaf3e6;
+  --amber: #c17f24;
+  --amber-pale: #fdf3e0;
+  --red: #8b2020;
+  --red-pale: #fceaea;
+  --muted: #6b6558;
+  --border: rgba(26,26,24,0.12);
+  --serif: 'Noto Serif SC', serif;
+  --sans: 'Noto Sans SC', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+/* ── Cover ── */
+.cover {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 60px 40px 48px;
+  position: relative;
+  overflow: hidden;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 320px; height: 320px;
+  border-radius: 50%;
+  border: 1px solid rgba(184,134,11,0.25);
+}
+.cover::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: 40px;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  border: 1px solid rgba(184,134,11,0.15);
+}
+.cover-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--gold-light);
+  margin-bottom: 16px;
+  font-weight: 300;
+}
+.cover-title {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+.cover-subtitle {
+  font-size: 14px;
+  color: rgba(245,240,232,0.6);
+  margin-bottom: 32px;
+}
+.cover-tags {
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+.cover-tag {
+  font-size: 11px;
+  border: 1px solid rgba(184,134,11,0.5);
+  color: var(--gold-light);
+  padding: 3px 12px;
+  border-radius: 99px;
+}
+.cover-meta {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(245,240,232,0.12);
+  display: flex; gap: 32px; flex-wrap: wrap;
+}
+.cover-stat { }
+.cover-stat .n {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--gold-light);
+  line-height: 1;
+}
+.cover-stat .l {
+  font-size: 11px;
+  color: rgba(245,240,232,0.5);
+  margin-top: 2px;
+}
+
+/* ── Nav ── */
+.nav {
+  background: var(--ink);
+  padding: 0 40px;
+  display: flex;
+  gap: 0;
+  border-top: 1px solid rgba(245,240,232,0.08);
+  overflow-x: auto;
+}
+.nav-btn {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: rgba(245,240,232,0.45);
+  padding: 12px 16px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: all .2s;
+}
+.nav-btn:hover { color: rgba(245,240,232,0.8); }
+.nav-btn.active {
+  color: var(--gold-light);
+  border-bottom-color: var(--gold-light);
+}
+
+/* ── Content ── */
+.content { display: none; padding: 36px 40px 48px; max-width: 860px; margin: 0 auto; }
+.content.active { display: block; }
+
+/* ── Section headers ── */
+.sec-label {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.sec-title {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.sec-desc {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+/* ── Cards ── */
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+}
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.card-title {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 600;
+}
+.card-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.badge {
+  font-size: 10px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  white-space: nowrap;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+.badge-green { background: var(--green-pale); color: var(--green); }
+.badge-amber { background: var(--amber-pale); color: var(--amber); }
+.badge-red { background: var(--red-pale); color: var(--red); }
+.badge-gold { background: #fef9e6; color: var(--gold); }
+.badge-ink { background: var(--ink); color: var(--paper); }
+
+/* ── Steps ── */
+.steps { counter-reset: step; }
+.step {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  position: relative;
+}
+.step::after {
+  content: '';
+  position: absolute;
+  left: 17px; top: 36px; bottom: -4px;
+  width: 1px;
+  background: var(--border);
+}
+.step:last-child::after { display: none; }
+.step-num {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.step-body { flex: 1; padding-top: 5px; }
+.step-title { font-weight: 500; font-size: 14px; margin-bottom: 4px; }
+.step-detail { font-size: 13px; color: var(--muted); line-height: 1.7; }
+.step-detail strong { color: var(--ink); font-weight: 500; }
+
+/* ── Timeline ── */
+.week-block { margin-bottom: 28px; }
+.week-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.week-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.week-label {
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 600;
+}
+.week-theme {
+  font-size: 11px;
+  padding: 2px 10px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.task-list { padding-left: 22px; }
+.task-item {
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.8;
+  padding: 2px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding-left: 0;
+  list-style: none;
+  margin-bottom: 2px;
+}
+.task-item::before {
+  content: '—';
+  color: var(--muted);
+  flex-shrink: 0;
+  font-size: 12px;
+  margin-top: 2px;
+}
+.task-owner {
+  font-size: 10px;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: var(--paper2);
+  color: var(--muted);
+  margin-left: 4px;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* ── Script boxes ── */
+.script-box {
+  background: var(--paper2);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 8px 8px 0;
+  padding: 14px 18px;
+  margin: 12px 0;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.script-label {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+/* ── Tables ── */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+.data-table th {
+  text-align: left;
+  padding: 8px 12px;
+  background: var(--paper2);
+  font-weight: 500;
+  font-size: 11px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+.data-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover td { background: rgba(0,0,0,0.015); }
+
+/* ── Alert ── */
+.alert {
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+.alert-warn { background: var(--amber-pale); border-left: 3px solid var(--amber); }
+.alert-key { background: var(--green-pale); border-left: 3px solid var(--green); }
+.alert-note { background: var(--paper2); border-left: 3px solid var(--muted); color: var(--muted); }
+
+/* ── KPI grid ── */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.kpi-box {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+.kpi-num {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.kpi-label { font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+.kpi-note { font-size: 11px; color: var(--muted); }
+.kpi-green .kpi-num { color: var(--green); }
+.kpi-amber .kpi-num { color: var(--amber); }
+.kpi-red .kpi-num { color: var(--red); }
+
+/* ── Divider ── */
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 24px 0;
+}
+
+/* ── Checklist ── */
+.checklist { list-style: none; }
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  line-height: 1.6;
+}
+.checklist li:last-child { border-bottom: none; }
+.check-box {
+  width: 16px; height: 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 3px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.check-pri { color: var(--muted); font-size: 10px; margin-top: 3px; flex-shrink: 0; }
+
+/* ── Two col ── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 600px) { .two-col { grid-template-columns: 1fr; } .kpi-row { grid-template-columns: 1fr 1fr; } .content { padding: 24px 20px; } .cover { padding: 40px 20px 36px; } .nav { padding: 0 20px; } }
+
+/* ── Highlight row ── */
+.highlight-row {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.highlight-row .hl-label { font-size: 13px; color: rgba(245,240,232,0.6); }
+.highlight-row .hl-value { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--gold-light); }
+
+</style>
+</head>
+<body>
+
+<!-- Cover -->
+<div class="cover">
+  <div class="cover-eyebrow">绿洲计划酒馆 · 重装开业执行手册</div>
+  <div class="cover-title">我们的第一个月<br>从零开始跑起来</div>
+  <div class="cover-subtitle">我写这份手册，是为了让我自己、奈司和丹丹每天都知道该做什么，不靠感觉靠动作。</div>
+  <div class="cover-tags">
+    <span class="cover-tag">零广告费启动</span>
+    <span class="cover-tag">用产品换传播</span>
+    <span class="cover-tag">30天回笼现金</span>
+    <span class="cover-tag">私域优先</span>
+  </div>
+  <div class="cover-meta">
+    <div class="cover-stat">
+      <div class="n">¥10万</div>
+      <div class="l">月营收目标</div>
+    </div>
+    <div class="cover-stat">
+      <div class="n">30天</div>
+      <div class="l">落地执行周期</div>
+    </div>
+    <div class="cover-stat">
+      <div class="n">¥125</div>
+      <div class="l">目标人均客单</div>
+    </div>
+    <div class="cover-stat">
+      <div class="n">50座</div>
+      <div class="l">最大容量</div>
+    </div>
+  </div>
+</div>
+
+<!-- Nav -->
+<div class="nav">
+  <button class="nav-btn active" onclick="show('prep')">开业前准备</button>
+  <button class="nav-btn" onclick="show('week1')">第1周 爆发</button>
+  <button class="nav-btn" onclick="show('week2')">第2-3周 裂变</button>
+  <button class="nav-btn" onclick="show('week4')">第4周 沉淀</button>
+  <button class="nav-btn" onclick="show('ops')">日常运营SOP</button>
+  <button class="nav-btn" onclick="show('kpi')">数据监控</button>
+  <button class="nav-btn" onclick="show('scripts')">话术模板</button>
+</div>
+
+<!-- ══════════ 开业前准备 ══════════ -->
+<div id="tab-prep" class="content active">
+  <div class="sec-label">Phase 0 · 开业前7天</div>
+  <div class="sec-title">开门前必须完成的10件事</div>
+  <div class="sec-desc">没钱做广告不是借口，但没做准备就是失误。这10件事我要在开业前亲自确认每一条都打勾，缺一不可。</div>
+
+  <div class="alert alert-warn">
+    ⚠️ 河源是三四线城市，本地几乎没有像样的精酿酒吧，这是我们最大的优势。但大多数人还不知道精酿是什么，所以<strong>第一步不是推IPA，而是用甜口、低度、颜值高的产品让人先迈进门</strong>。让客人觉得好喝，他们自己会慢慢往深了喝。
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div><div class="card-title">账号注册与基础设置</div><div class="card-sub">丹丹来主导，开业前7天全部搞定</div></div>
+      <span class="badge badge-red">最优先</span>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-title">丹丹注册：微信视频号 + 小红书 + 抖音，三个账号统一命名「绿洲计划酒馆」</div>
+          <div class="step-detail">头像用装修后吧台的实拍氛围图，不要用LOGO，有温度感更重要。简介统一写：<strong>「河源精酿 | 绿洲计划酒馆 | 源城区XX路」</strong>。占领「河源精酿」这个关键词，本地目前没有竞争，越早占坑越好。</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-title">奈司来做：大众点评 + 美团 入驻认领</div>
+          <div class="step-detail">这是河源本地人找喝酒地方的第一入口，<strong>开业前必须完成</strong>。奈司负责上传至少15张高质量实拍图，填写完整的营业时间、电话、停车说明。不花一分钱，能带来稳定的本地搜索流量。</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="step-title">我来建：「绿洲计划 · 内部群」微信群</div>
+          <div class="step-detail">装修这段时间我就要开始做这件事——把所有认识的老客、朋友、可能来的人全部拉进群。群名里「内部」两个字很重要，让大家觉得进来是有特权的。<strong>开业前目标群人数达到80人</strong>，开业当天一条消息就能炸出第一批客流。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div><div class="card-title">「探索飞行板」道具制作</div><div class="card-sub">这是我们整套传播的核心道具，开业前必须到位</div></div>
+      <span class="badge badge-gold">核心道具</span>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <div class="step-title">我来采购：3格木质托盘 + 手写小卡片</div>
+          <div class="step-detail">淘宝买3格木质托盘，大概¥20-40。配上手写或打印的小卡片，每款酒写清楚风格和适合谁喝。3款固定搭配：<strong>心意流莓果（甜/颜值担当）/ 海盐古斯（咸鲜/第一杯必点）/ 分歧点IPA（苦香/进阶体验）</strong>。三杯颜色各异，端上桌客人自然会掏手机——这是我们零成本的内容产出机器。</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <div class="step-title">装修收尾时确认「拍照角」位置</div>
+          <div class="step-detail">在店里预留一面有辨识度的拍照背景——霓虹灯管、精酿瓶罐陈列或「绿洲计划」字样都行。客人坐下来第一件事就是拍照发出去，<strong>这面墙就是我们免费的广告牌</strong>，每个打卡的客人都是我们的宣传员。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div><div class="card-title">产品定价与套餐定稿</div><div class="card-sub">我和奈司一起确认，开业前印好菜单</div></div>
+      <span class="badge badge-ink">执行细节</span>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <div class="step-title">确定4款核心套餐定价并印菜单</div>
+          <div class="step-detail">飞行板¥79 / 双人套餐¥128 / 深夜套餐¥158 / 派对桶套餐¥398。<strong>菜单上套餐放第一位，单品放后面</strong>——客人看菜单是从上往下扫的，我们要让他们第一眼看到的就是套餐。</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">7</div>
+        <div class="step-body">
+          <div class="step-title">储值卡方案定稿，用手写记录本管理即可</div>
+          <div class="step-detail">充¥300送¥30 / 充¥500送¥80 / 充¥1000送¥200。<strong>开业当天我要把推¥500储值卡当成最重要的一件事</strong>，首周目标售出20张，直接回笼¥10,000现金缓解资金压力。不需要任何系统，一个专用记录本够了，奈司负责登记。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div><div class="card-title">内容素材拍摄</div><div class="card-sub">丹丹主拍，开业前1-2天集中完成，存好备用至少一个月</div></div>
+      <span class="badge badge-green">零成本</span>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">8</div>
+        <div class="step-body">
+          <div class="step-title">丹丹拍「装修完工」素材包，至少30张</div>
+          <div class="step-detail">吧台全景、灯光细节、座位区、拍照角、产品陈列都要拍到。<strong>最佳拍摄时间是傍晚6-8点，灯光最好看</strong>。这批素材丹丹要省着用，至少撑一个月的内容发布，不够再补拍。</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">9</div>
+        <div class="step-body">
+          <div class="step-title">丹丹拍「出品过程」短视频，3-5条备用</div>
+          <div class="step-detail">倒啤酒慢动作、飞行板摆盘、杯子碰杯特写，每条15秒竖版。<strong>手机直接拍就行，不用剪辑，原始感反而真实</strong>。这些视频丹丹分散发，不要一次性发完。</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">10</div>
+        <div class="step-body">
+          <div class="step-title">我来主持：全员产品知识过关测试</div>
+          <div class="step-detail">开业前我要把所有人叫在一起，每人必须能流利说出20款产品的<strong>「一句话介绍」和「推荐谁喝」</strong>。客人问"你们哪款好喝"，任何一个服务员都不能再回答"都好喝"——这是我们最低成本的销售培训，直接影响每一桌的客单价。奈司负责监督日常执行。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ 第1周 ══════════ -->
+<div id="tab-week1" class="content">
+  <div class="sec-label">Phase 1 · 开业第1-7天</div>
+  <div class="sec-title">爆发期：让河源人知道绿洲开了</div>
+  <div class="sec-desc">第一周我只有一个核心任务：<strong>让尽可能多的人走进来，走出去之后发一条内容出去</strong>。这一周不追求利润最大化，追求口碑起势和曝光基础，后面三周的流量都靠这一周铺垫。</div>
+
+  <div class="alert alert-key">
+    💡 河源是个熟人城市，一个客人满意了会叫3个朋友来，一个客人不满意会让5个人不来。所以第一周我要亲自在场，每一桌都要打招呼，让最早来的这批人成为绿洲的「自来水」。
+  </div>
+
+  <div class="week-block">
+    <div class="week-head">
+      <div class="week-dot" style="background:#2d5a27"></div>
+      <div class="week-label">开业日（Day 1）</div>
+      <span class="week-theme">制造事件感</span>
+    </div>
+    <ul class="task-list">
+      <li class="task-item">下午4点，奈司带全员做开业前最后检查：拍照角、飞行板道具、所有产品库存逐一确认<span class="task-owner">奈司</span></li>
+      <li class="task-item">下午5点，我在「绿洲计划·内部群」发消息：「今晚6点正式开门，前20位到场的朋友送精酿品鉴卡」，配最好看的一张实拍图<span class="task-owner">我</span></li>
+      <li class="task-item">晚上6点开门，吧台备好飞行板样品，每桌新客人落座就主动展示、介绍三款酒<span class="task-owner">吧台</span></li>
+      <li class="task-item">服务员在客人酒上桌后主动开口：「拍张照发小红书，今晚免费送你一杯心意流」——话术模板我们提前练好<span class="task-owner">服务员</span></li>
+      <li class="task-item">我自己每桌都要走过去打一声招呼，推荐飞行板，顺手加微信邀进群——这件事不能假手于人<span class="task-owner">我</span></li>
+    </ul>
+  </div>
+
+  <div class="week-block">
+    <div class="week-head">
+      <div class="week-dot" style="background:#4a8a42"></div>
+      <div class="week-label">Day 2-3：线上账号冷启动</div>
+      <span class="week-theme">内容破零</span>
+    </div>
+    <ul class="task-list">
+      <li class="task-item">丹丹发小红书第一篇：<strong>「河源终于有家像样的精酿酒吧了」</strong>，用开业当天的真实氛围图，口吻写得像朋友推荐，不要营销味<span class="task-owner">丹丹</span></li>
+      <li class="task-item">丹丹发抖音第一条：装修完工空镜+产品特写，BGM选平静爵士，文案「河源人，你们等了多久这种地方」<span class="task-owner">丹丹</span></li>
+      <li class="task-item">奈司在大众点评/美团上架「开业特惠双人套餐¥98」，限量30份，制造紧迫感<span class="task-owner">奈司</span></li>
+      <li class="task-item">我邀请3-5位关系好的老客或朋友来拍「真实探店」内容并各自发出去，不需要粉丝量，真实账号就够<span class="task-owner">我</span></li>
+    </ul>
+  </div>
+
+  <div class="week-block">
+    <div class="week-head">
+      <div class="week-dot" style="background:#b8860b"></div>
+      <div class="week-label">Day 4-7：第一批储值卡冲刺</div>
+      <span class="week-theme">快速回笼资金</span>
+    </div>
+    <ul class="task-list">
+      <li class="task-item">全员执行储值卡话术——每个满意离店的客人都要开口推，目标这一周售出15-20张¥500卡，回笼¥7,500-10,000现金<span class="task-owner">全员</span></li>
+      <li class="task-item">丹丹每天下午5点在微信群发「今晚特供」：当天限量产品+一张环境图，保持群内活跃度<span class="task-owner">丹丹</span></li>
+      <li class="task-item">奈司每天晚上收档前用手机备忘录记录：今日营业额、客流、人均客单、卖得最好的3款产品<span class="task-owner">奈司</span></li>
+      <li class="task-item">丹丹负责在24小时内回复所有大众点评和小红书的评论，哪怕只是一句「谢谢来玩，下次还来」<span class="task-owner">丹丹</span></li>
+    </ul>
+  </div>
+
+  <div class="highlight-row">
+    <div>
+      <div class="hl-label">第一周营收目标</div>
+      <div style="font-size:12px;color:rgba(245,240,232,0.4);margin-top:2px">酒水+储值卡合计现金回笼</div>
+    </div>
+    <div class="hl-value">¥25,000+</div>
+  </div>
+  <div style="font-size:12px;color:var(--muted)">= 日均20人 × ¥125客单 × 7天（¥17,500）+ 首周储值卡约15张×¥500（¥7,500）= 实际现金回笼约¥25,000</div>
+</div>
+
+<!-- ══════════ 第2-3周 ══════════ -->
+<div id="tab-week2" class="content">
+  <div class="sec-label">Phase 2 · 开业第8-21天</div>
+  <div class="sec-title">裂变期：让来过的人带新人来</div>
+  <div class="sec-desc">这两周我要把重心从「拉新」切换到「裂变」。河源是熟人城市，一个真心觉得好的客人能带来3-5个新人。我要把这件事变成有机制、有奖励、有仪式感的系统，而不是靠客人自觉。</div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-title">老带新机制</div><div class="card-sub">奈司负责记录公示，我负责在群里维持氛围</div></div>
+        <span class="badge badge-green">核心裂变</span>
+      </div>
+      <table class="data-table">
+        <tr><th>行为</th><th>奖励</th></tr>
+        <tr><td>老客带1位新客到店</td><td>双方各得免费小食券1张（价值¥38）</td></tr>
+        <tr><td>新客首单满¥88</td><td>赠「下次来」立减¥20券（21天有效）</td></tr>
+        <tr><td>带3位以上新客</td><td>额外赠1杯精酿，我在群里点名感谢</td></tr>
+      </table>
+      <div class="alert-note alert" style="margin-bottom:0;margin-top:8px">
+        ⚙️ 执行方式：老客带新客来时报自己的群昵称，奈司手动记录、在群里公示。不需要任何系统，公示本身就是最好的激励——让所有人看到谁在带人来。
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div><div class="card-title">打卡赠饮执行细节</div><div class="card-sub">服务员每桌必须主动开口，不能等客人问</div></div>
+        <span class="badge badge-amber">内容引擎</span>
+      </div>
+      <div class="step-detail" style="font-size:13px;line-height:1.8">
+        <strong>触发时机：</strong>客人酒上桌后2分钟内，看到有人拿手机就开口<br><br>
+        <strong>赠饮产品：</strong>固定为「心意流莓果硬冰茶」330ml——颜值最高、成本可控、不喝酒的人也喜欢，拍出来最好看<br><br>
+        <strong>要求：</strong>发小红书或抖音或朋友圈，带定位「绿洲计划酒馆·河源」，截图给服务员核销<br><br>
+        <strong>每日限量：</strong>前10桌可享，超出后改赠小食一份——奈司每天开档时告知全员今日剩余名额
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div><div class="card-title">第2-3周内容发布计划</div><div class="card-sub">丹丹按节奏执行，不能断更，断更比发烂内容伤害更大</div></div>
+      <span class="badge badge-ink">内容日历</span>
+    </div>
+    <table class="data-table">
+      <tr><th>平台</th><th>频次</th><th>内容方向</th><th>参考标题</th></tr>
+      <tr>
+        <td>小红书</td><td>每周3篇</td><td>环境/产品/生活方式</td>
+        <td>「河源人下班后去哪喝一杯？」<br>「这3款精酿一次喝完是什么体验」</td>
+      </tr>
+      <tr>
+        <td>抖音/视频号</td><td>每周1条</td><td>氛围短视频</td>
+        <td>倒酒慢动作+客人真实反应混剪，丹丹剪辑</td>
+      </tr>
+      <tr>
+        <td>微信群</td><td>每天1条</td><td>今日限定/活动预告</td>
+        <td>「今晚特供：西海岸的梦 仅剩8杯」丹丹每天下午5点发</td>
+      </tr>
+      <tr>
+        <td>我的朋友圈</td><td>每天1条</td><td>老板人设内容</td>
+        <td>今天接待了什么有趣的客人、某款酒背后的故事——真实，不营销</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div><div class="card-title">第2周末：第一次「绿洲主题夜」</div><div class="card-sub">制造事件感，群内招募，对外保持神秘</div></div>
+      <span class="badge badge-gold">周末活动</span>
+    </div>
+    <div class="step-detail" style="font-size:13px;line-height:1.9">
+      <strong>活动名称：</strong>「精酿盲测之夜」<br>
+      <strong>形式：</strong>3款精酿不告知品牌，客人猜价格，猜对最贵那款当晚免单——成本上限就一杯酒钱，可控<br>
+      <strong>人数：</strong>预约制，限30人。奈司负责在群里收「+1」，满人截止登记<br>
+      <strong>宣传范围：</strong>只在内部群通知，群外不发。这让群成员感到「进群是有特权的」，同时也倒逼更多人想加群<br>
+      <strong>活动后：</strong>丹丹整理当晚照片，发一篇小红书：「我们在河源办了一场精酿盲测，结果把客人喝懵了」——这篇内容是第2周最重要的一条传播素材
+    </div>
+  </div>
+
+  <div class="highlight-row">
+    <div>
+      <div class="hl-label">第2-3周营收目标</div>
+      <div style="font-size:12px;color:rgba(245,240,232,0.4);margin-top:2px">两周合计</div>
+    </div>
+    <div class="hl-value">¥45,000+</div>
+  </div>
+</div>
+
+
+<!-- ══════════ 第4周 ══════════ -->
+<div id="tab-week4" class="content">
+  <div class="sec-label">Phase 3 · 开业第22-30天</div>
+  <div class="sec-title">沉淀期：把来过的人变成常客</div>
+  <div class="sec-desc">最后一周，我的工作重心从「拉人进来」转向「留住来过的人」。第一个月的真正成果不是营业额数字，而是有多少人从此把绿洲变成了他们每周的习惯。</div>
+
+  <div class="card">
+    <div class="card-head">
+      <div><div class="card-title">「沉默客召回」三步动作</div><div class="card-sub">针对来过但超过10天没再出现的客人</div></div>
+      <span class="badge badge-amber">精准触达</span>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-title">我在群里发「老朋友回来喝一杯」</div>
+          <div class="step-detail">文案这样写：「上个月来过但好久没见的朋友，本周回来消费满¥88，我送你一杯新到的【西海岸的梦】DDH鲜花限定版，限本周有效。」不需要点名，群里看到的人会自己对号入座，效果比私信更自然。</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-title">月末最后一个周五或周六：「绿洲月末夜」</div>
+          <div class="step-detail">延续盲测的形式，这次换成「新品首发试喝」——把下个月即将上线的1-2款新酒提前给这批人喝，让他们有「我比别人早知道」的参与感。奈司在群里发预约，满30人即举办，人不够就推迟不强行。</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="step-title">储值卡月末最后冲刺</div>
+          <div class="step-detail">我在群里发：「充¥500送¥80的开业福利本月底截止，下月起恢复原价。」截止日期是真实的紧迫感，不是套路。目标第4周再出15张，再回笼¥7,500。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div><div class="card-title">绿洲会员体系正式启动</div><div class="card-sub">三个名字有我们自己的味道：寻迹 · 留白 · 共生</div></div>
+      <span class="badge badge-green">留存机制</span>
+    </div>
+    <table class="data-table">
+      <tr><th>等级</th><th>进入条件</th><th>核心权益</th><th>奈司怎么执行</th></tr>
+      <tr>
+        <td><strong>🌱 寻迹</strong></td>
+        <td>首次到店加入内部群</td>
+        <td>生日当月赠1杯；打卡赠饮资格</td>
+        <td>加群即自动获得，群公告写清楚权益</td>
+      </tr>
+      <tr>
+        <td><strong>🌿 留白</strong></td>
+        <td>累计消费≥¥500 或储值¥300+</td>
+        <td>每次消费9.5折；新品优先试喝；主题夜优先报名</td>
+        <td>达标后奈司在群里@：「恭喜XX升级为留白会员」——公示感是最好的激励</td>
+      </tr>
+      <tr>
+        <td><strong>🌳 共生</strong></td>
+        <td>累计消费≥¥2000 或储值¥1000+</td>
+        <td>9折；每月1杯赠饮；常用席位预留；新品共创投票权</td>
+        <td>同上，我亲自在群里发感谢——共生这个名字是因为我们真的想和这批人一起长久走下去</td>
+      </tr>
+    </table>
+    <div class="alert-note alert" style="margin:12px 0 0">
+      💡 「共生」不只是最高等级的名字，是我开绿洲的出发点。我希望核心客人不只是来消费，而是真正觉得这里是他们的地方。所以这个等级有「新品共创投票权」——他们参与决定我们下期上什么酒。
+    </div>
+  </div>
+
+  <div class="highlight-row">
+    <div>
+      <div class="hl-label">第4周营收目标</div>
+      <div style="font-size:12px;color:rgba(245,240,232,0.4);margin-top:2px">含储值卡冲刺</div>
+    </div>
+    <div class="hl-value">¥25,000+</div>
+  </div>
+  <div style="font-size:12px;color:var(--muted);margin-top:6px">四周合计目标：¥25,000 + ¥45,000 + ¥25,000 = <strong>¥95,000-110,000</strong>（视执行质量而定，目标跑进¥10万）</div>
+</div>
+
+<!-- ══════════ 日常运营SOP ══════════ -->
+<div id="tab-ops" class="content">
+  <div class="sec-label">Daily Operations</div>
+  <div class="sec-title">每日运营标准动作</div>
+  <div class="sec-desc">把以下动作变成肌肉记忆，不依赖我在场，奈司和丹丹每天知道自己该做什么，不靠我交代。</div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-head"><div class="card-title">开档前（16:00-18:00）</div></div>
+      <ul class="checklist">
+        <li><div class="check-box"></div><span>检查所有产品库存，标记当日「限量款」，告知全员</span><span class="check-pri">奈司</span></li>
+        <li><div class="check-box"></div><span>备好飞行板样品，确认3款品鉴酒就位、托盘干净</span><span class="check-pri">吧台</span></li>
+        <li><div class="check-box"></div><span>在内部群发「今晚特供」预告（1张图+2行文字，下午5点准时）</span><span class="check-pri">丹丹</span></li>
+        <li><div class="check-box"></div><span>检查大众点评今日新评论并回复</span><span class="check-pri">丹丹</span></li>
+        <li><div class="check-box"></div><span>确认打卡赠饮今日名额（默认10桌），口头告知所有服务员</span><span class="check-pri">奈司</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-head"><div class="card-title">营业中（18:00-凌晨）</div></div>
+      <ul class="checklist">
+        <li><div class="check-box"></div><span>每桌落座3分钟内：主动介绍飞行板和今日特供，不等客人问</span><span class="check-pri">服务员</span></li>
+        <li><div class="check-box"></div><span>酒上桌后：看到客人拿手机立即引导打卡赠饮</span><span class="check-pri">服务员</span></li>
+        <li><div class="check-box"></div><span>客人结账时：开口推储值卡，满意的客人成功率最高</span><span class="check-pri">收银</span></li>
+        <li><div class="check-box"></div><span>每晚目标≥3位新客加我或奈司微信并进群</span><span class="check-pri">我/奈司</span></li>
+        <li><div class="check-box"></div><span>拍1-2段氛围视频备用（10-30秒竖版，不剪直接存）</span><span class="check-pri">丹丹</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-title">收档后（次日早上完成）</div></div>
+    <div class="two-col">
+      <div>
+        <div style="font-size:13px;font-weight:500;margin-bottom:8px">奈司负责：财务数据记录</div>
+        <ul class="checklist">
+          <li><div class="check-box"></div><span>今日总营业额</span></li>
+          <li><div class="check-box"></div><span>接待桌数 / 人数</span></li>
+          <li><div class="check-box"></div><span>人均客单价</span></li>
+          <li><div class="check-box"></div><span>今日销量TOP3产品</span></li>
+          <li><div class="check-box"></div><span>储值卡售出数量及金额</span></li>
+        </ul>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:500;margin-bottom:8px">丹丹负责：内容整理</div>
+        <ul class="checklist">
+          <li><div class="check-box"></div><span>筛选当晚最好看的3张照片存入素材文件夹</span></li>
+          <li><div class="check-box"></div><span>回复当日所有小红书/点评评论</span></li>
+          <li><div class="check-box"></div><span>统计当日打卡次数，发给我看</span></li>
+          <li><div class="check-box"></div><span>记录今晚有趣的客人故事，存入素材库</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div><div class="card-title">绿洲计划 · 岗位分工表</div><div class="card-sub">每人的营销职责白纸黑字，不存在「以为别人会做」的情况</div></div>
+    </div>
+    <table class="data-table">
+      <tr><th>谁</th><th>核心营销职责</th><th>我每周怎么确认</th></tr>
+      <tr><td><strong>我（老板）</strong></td><td>每桌打招呼拉群；推储值卡；决定每周活动主题；发自己的朋友圈内容</td><td>看群新增人数和储值卡周销量</td></tr>
+      <tr><td><strong>奈司（店长）</strong></td><td>开档检查；会员升级公示；处理投诉和差评；监督全员产品话术执行</td><td>问他每天的数据记录，有没有漏</td></tr>
+      <tr><td><strong>丹丹（自媒体）</strong></td><td>每日群推送；每周小红书/抖音更新；24小时内回复所有评论；素材整理</td><td>看她的发布记录，断更就提醒</td></tr>
+      <tr><td><strong>吧台</strong></td><td>飞行板出品质量；主动向每桌客人介绍产品故事</td><td>飞行板日销量；随机问产品知识</td></tr>
+      <tr><td><strong>服务员</strong></td><td>打卡赠饮引导；结账推储值卡；离桌前确认客人满意</td><td>每周数打卡引导成功次数</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════ 数据监控 ══════════ -->
+<div id="tab-kpi" class="content">
+  <div class="sec-label">Data · 数据监控</div>
+  <div class="sec-title">用数字管店，不靠感觉</div>
+  <div class="sec-desc">没有预算更需要精准知道哪里有效、哪里在漏钱。奈司每天5分钟记录，我每周看一次汇总，发现问题当天就调整。</div>
+
+  <div style="font-size:14px;font-weight:500;margin-bottom:12px">工作日 vs 周末目标值</div>
+  <div class="kpi-row">
+    <div class="kpi-box kpi-green">
+      <div class="kpi-label">工作日日均营收</div>
+      <div class="kpi-num">¥3,200</div>
+      <div class="kpi-note">25人 × ¥128客单</div>
+    </div>
+    <div class="kpi-box kpi-amber">
+      <div class="kpi-label">周末日均营收</div>
+      <div class="kpi-num">¥7,800</div>
+      <div class="kpi-note">50人满座 × ¥150+</div>
+    </div>
+    <div class="kpi-box kpi-red">
+      <div class="kpi-label">月均储值回笼</div>
+      <div class="kpi-num">¥15,000</div>
+      <div class="kpi-note">约30张¥500卡/月</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-title">三条预警红线（触发即行动）</div></div>
+    <table class="data-table">
+      <tr><th>预警条件</th><th>意味着什么</th><th>立即执行的动作</th></tr>
+      <tr>
+        <td style="color:var(--red)">连续3天客单价 &lt; ¥100</td>
+        <td>客人只喝1-2杯就走；没点小食；没点套餐</td>
+        <td>① 奈司当天开档会上重申飞行板推荐话术；② 菜单调整为套餐置顶；③ 小食当天起做一个「今日特价」</td>
+      </tr>
+      <tr>
+        <td style="color:var(--red)">单周到店客流 &lt; 80人次</td>
+        <td>拉新失效，口碑还没起来或者丹丹内容断更了</td>
+        <td>① 我在群里发「带朋友来送小食」限时活动；② 丹丹当周补发1条抖音/视频号；③ 我亲自打电话约3-5位老客</td>
+      </tr>
+      <tr>
+        <td style="color:var(--red)">月中（第15天）营收 &lt; ¥40,000</td>
+        <td>整月达标高风险，必须立即行动</td>
+        <td>① 立即策划一场周末主题活动补量；② 我在群里推储值卡限时截止；③ 考虑上大众点评限时团购拉新流量</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-title">每日记录模板（手机备忘录格式）</div></div>
+    <div class="script-box">
+      <div class="script-label">📋 每日营业记录</div>
+      日期：____  天气：____<br>
+      营业额：¥____  桌数：____桌  人数：____人<br>
+      人均客单：¥____<br>
+      今日TOP3产品：①____ ②____ ③____<br>
+      飞行板售出：____份  打卡赠饮：____次<br>
+      储值卡：____张  金额：¥____<br>
+      新加群人数：____人  群总人数：____人<br>
+      今日小问题：____________________
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><div class="card-title">月度目标达成路径</div></div>
+    <table class="data-table">
+      <tr><th>来源</th><th>预估金额</th><th>关键动作</th></tr>
+      <tr><td>工作日酒水+小食</td><td>¥70,400</td><td>22天 × ¥3,200，靠套餐提升客单</td></tr>
+      <tr><td>周末酒水+小食</td><td>¥62,400</td><td>8天 × ¥7,800，靠活动吸引满座</td></tr>
+      <tr><td>储值卡现金回笼</td><td>¥15,000</td><td>30张¥500卡，全员推，月底冲刺</td></tr>
+      <tr style="font-weight:500;background:var(--paper2)"><td>预估合计（扣25%折扣）</td><td style="color:var(--green)">≥¥100,000</td><td>三项同步推进，缺一不可</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ══════════ 话术模板 ══════════ -->
+<div id="tab-scripts" class="content">
+  <div class="sec-label">Scripts · 话术库</div>
+  <div class="sec-title">绿洲的每个人都要会说这些话</div>
+  <div class="sec-desc">好产品卖不出去，很多时候是因为说错了话或者没开口。这几套话术是我和奈司、服务员一起过的，开业前要让每个人都能自然说出来——不是背稿，是真的理解之后说自己的话。</div>
+
+  <div class="card">
+    <div class="card-head">
+      <div><div class="card-title">推荐飞行板</div><div class="card-sub">客人落座、不知道点什么的时候，服务员第一时间开口</div></div>
+      <span class="badge badge-gold">高优先级</span>
+    </div>
+    <div class="script-box">
+      <div class="script-label">💬 服务员话术</div>
+      「您好，第一次来的话，我们有个很多客人喜欢的方式——我们家的探索飞行板，3种不同风格的精酿各一小杯，放在木托盘上，可以一次尝到甜的、咸鲜的和苦香的，¥79，特别适合不知道从哪喝起的朋友，而且很好拍照。要不要试一下？」
+    </div>
+    <div class="script-box" style="border-color:var(--green)">
+      <div class="script-label" style="color:var(--green)">💬 如果客人说「先点一杯看看」</div>
+      「好的，那我推荐您先来一杯【帝都海盐古斯】，我们这里复购率最高的一款，口感很清爽，有点轻微的咸香，不苦不甜，特别好入口。」（低门槛入手，喝好了自然加点）
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div><div class="card-title">引导打卡赠饮</div><div class="card-sub">酒上桌后，看到客人拿出手机时立刻说</div></div>
+      <span class="badge badge-green">内容引擎</span>
+    </div>
+    <div class="script-box">
+      <div class="script-label">💬 服务员话术</div>
+      「哇你们拍照啊，那我告诉你一个小福利——你们在小红书或者朋友圈发一张带我们定位「绿洲计划酒馆」的照片，我们送你一杯【心意流莓果硬冰茶】，就是那个粉粉的颜色特别好看的，发给我看一下截图就可以，今天还有名额！」
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div><div class="card-title">推储值卡</div><div class="card-sub">客人结账、明显很满意的时候——这是成功率最高的时机</div></div>
+      <span class="badge badge-red">现金回笼</span>
+    </div>
+    <div class="script-box">
+      <div class="script-label">💬 我或奈司的话术（最自然版）</div>
+      「今天玩得开心吗？我们有个开业福利，充¥500送¥80，相当于打了85折，下次来直接刷，省去每次结账的麻烦，很多常来的朋友都办了。您要了解一下吗？」
+    </div>
+    <div class="script-box" style="border-color:var(--green)">
+      <div class="script-label" style="color:var(--green)">💬 如果客人犹豫</div>
+      「没关系，这个活动只开业这段时间有，您下次来还能用，存着放心——我们是实体店，不跑路的，哈哈。要不您先充个¥300，送28元，试试水？」
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div><div class="card-title">邀请加入内部群</div><div class="card-sub">客人起身准备离开时，我来说</div></div>
+      <span class="badge badge-amber">私域沉淀</span>
+    </div>
+    <div class="script-box">
+      <div class="script-label">💬 我的话术</div>
+      「今天谢谢来玩！我们有个内部群，新品、活动、限量酒都第一时间在群里说，上次『精酿盲测之夜』就是群里提前招募的，外面根本不知道——你加一下，下次活动提前叫你。」
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div><div class="card-title">丹丹的微信群每日推送模板</div><div class="card-sub">每天下午5点发，三种内容轮换，不重复</div></div>
+      <span class="badge badge-ink">内容模板</span>
+    </div>
+    <div class="script-box">
+      <div class="script-label">📱 今日限量款（每周一三五）</div>
+      「🍺 今晚特供丨[产品名] 仅剩 [X] 杯<br>
+      [一句话描述口感]，[适合什么人喝]。<br>
+      今晚营业到凌晨2点，先到先得——」
+    </div>
+    <div class="script-box">
+      <div class="script-label">📱 活动预告（每周二四）</div>
+      「📢 本周[X]晚上绿洲搞个小活动：[活动名]<br>
+      只招募 [X] 个名额，群里先到先得。<br>
+      想参加的回复「+1」，满人截止——」
+    </div>
+    <div class="script-box">
+      <div class="script-label">📱 产品故事（每周六日）</div>
+      「你知道今天喝的[产品名]来自哪里吗？<br>
+      [1-2句产品背景故事]<br>
+      就是这种喝一口就有故事的感觉，今晚绿洲见。」
+    </div>
+  </div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
